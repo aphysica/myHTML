@@ -4,15 +4,11 @@
 
 `myHTML` is both a publishing philosophy and a lightweight suite of tools designed to invert the traditional academic workflow. Instead of writing in rigid print-oriented formats (like LaTeX or Word) and struggling to adapt them to the web, `myHTML` establishes **semantic HTML5 + MathJax** as the single native source of truth—delivering an interactive, responsive web publication out of the box, while exporting cleanly to **LaTeX** and **Typst** when a PDF is required.
 
----
-
 ## Why HTML-First?
 
 * **Live & Interactive by Nature:** Modern scientific communication benefits from responsive layouts, dark/light reading modes, instant browser previews (on PC or mobile), and native support for interactive media, audio, video, and web discussions—things static PDFs cannot offer.
 * **MathJax Ready:** Equations are already written in standard LaTeX syntax (`$...$` and `$$...$$`). When exporting to `.tex` or `.typ`, mathematical blocks pass through intact without fragile translation layers.
 * **No Reverse-Conversion Nightmares:** Converting complex LaTeX macros into clean HTML is notoriously error-prone. Going from disciplined, semantic HTML5 to LaTeX or Typst is predictable, fast, and reliable.
-
----
 
 ## Repository Architecture
 
@@ -39,8 +35,6 @@ myHTML/
 ### Extensible Architecture (The `my...` Ecosystem)
 * Although this repository implements the workflow for HTML5 (**myHTML Suite**), the underlying four-pillar architecture (`CODE`, `DATA`, `LITE`, `MOVE`), workspace layout (`KODE`, `SAVE`), and `my...` identifier standard are designed as a universal, language-agnostic framework. The exact same methodology and structure apply directly to future sister suites such as **myLaTeX Suite** (*myTeX Suite*), **myTypst Suite** (*myTyp Suite*), and other publishing formats.
 
----
-
 ## Quick Start
 
 Try the Zone A workflow in under 30 seconds:
@@ -58,8 +52,6 @@ python html1data.py -i
 ```
 
 *(Note: If `KODE/index.html` already exists, `html1data.py -i` will prompt for confirmation before overwriting and automatically save a timestamped backup `index_html1data_YYYYMMDD_HHMMSS.bak`).*
-
----
 
 ## Workflow (`DATA` → `KODE` → `MOVE`)
 
@@ -79,15 +71,11 @@ The folder names follow the exact alphabetical order of your daily workflow:
 3. **`MOVE/` — Export to Print Formats**
    * Run the conversion scripts in `MOVE/` (such as `html2latex.py` or `html2typst.py`) against `KODE/index.html` to generate clean `.tex` or `.typ` source files ready to compile into PDF.
 
----
-
 ## Requirements
 
 * **Python 3.8+**
 * **BeautifulSoup 4** (`pip install beautifulsoup4` or `apk add py3-beautifulsoup4` on Alpine Linux)
 * *(Optional)* A local TeX distribution (**TeX Live**, **MiKTeX**), **Typst**, or **Overleaf** to compile exported files into PDF.
-
----
 
 ## Project Status & License
 
