@@ -1,0 +1,19 @@
+# Input and output files
+*.html
+*.htm
+*.tex
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python internal and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Hidden system files (Windows / Mac / Linux)
+.DS_Store
+Thumbs.db
+

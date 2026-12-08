@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" id="myLang" data-req="required">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Zone A: Top Metadata (Managed by html1data.py) -->
+  <title id="myTitleHead" data-req="required">Lagrangian and Hamiltonian Formulations in Classical Mechanics</title>
+  <meta name="author" content="Dr. Arthur Pendelton" id="myAuthorHead" data-req="opcional">
+  <meta name="description" content="An analytical study of generalized coordinates, variational principles, and phase-space dynamics in classical mechanical systems." id="myDescriptionHead" data-req="opcional">
+  <meta name="keywords" content="classical mechanics, dynamics, Lagrangian mechanics, Hamiltonian mechanics, variational principles, generalized coordinates" id="myKeywordsHead" data-req="opcional">
+  <meta name="robots" content="index, follow" id="myRobotsHead" data-req="opcional">
+  <link rel="canonical" href="https://example.org/en/" id="myCanonical" data-req="opcional">
+  <link rel="alternate" hreflang="es" href="https://example.org/es/" id="myAlt_es" data-req="opcional">
+  <link rel="alternate" hreflang="en" href="https://example.org/en/" id="myAlt_en" data-req="opcional">
+  <link rel="alternate" hreflang="x-default" href="https://example.org/en/" id="myAltDefault" data-req="opcional">
+
+  <!-- MathJax 3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Minimalist Academic Styles -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #555555;
+      --border: #e0e0e0;
+      --box-bg: #f8f9fa;
+      --accent: #0b57d0;
+    }
+    body.dark {
+      --bg: #121212;
+      --fg: #e8e8e8;
+      --muted: #a0a0a0;
+      --border: #2c2c2c;
+      --box-bg: #1e1e1e;
+      --accent: #8ab4f8;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
+    .author { font-size: 1.15rem; font-weight: bold; margin: 1rem 0 0.2rem; }
+    .affiliation { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.8rem; }
+    .meta-line { font-size: 0.9rem; color: var(--muted); margin: 0.35rem 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .abstract-box {
+      text-align: left;
+      background: var(--box-bg);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0 1rem;
+      font-size: 0.95rem;
+    }
+    .notes-box {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    .toolbar {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .toolbar button {
+      background: var(--box-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    .math-block { overflow-x: auto; text-align: center; margin: 1.2rem 0; }
+  </style>
+</head>
+<body>
+
+  <main>
+    <article>
+      <!-- ================================================================ -->
+      <!-- ZONE A: VISIBLE COVER (Managed by DATA/html1data.py)             -->
+      <!-- ================================================================ -->
+      <header>
+        <h1 id="myTitle" data-req="required">Lagrangian and Hamiltonian Formulations in Classical Mechanics</h1>
+        <p id="mySubtitle" class="subtitle" data-req="opcional">Variational Principles, Symmetries, and Conservative Dynamical Systems</p>
+
+        <p id="myAuthor" class="author" data-req="required">Dr. Arthur Pendelton</p>
+        <p id="myAffiliation" class="affiliation" data-req="opcional">Department of Theoretical Physics, Institute for Classical Dynamics</p>
+
+        <p class="meta-line">
+          <span class="my-box"><a id="myWebsite" href="https://example.org" data-req="opcional">Website</a> · </span>
+          <span class="my-box"><a id="myEmail" href="mailto:a.pendelton@example.org" data-req="opcional">a.pendelton@example.org</a> · </span>
+          <span class="my-box"><a id="myContact" href="https://example.org" data-req="opcional">Contact</a> · </span>
+          <span class="my-box"><a id="myOrcid" href="https://orcid.org/0000-0002-1825-009Z" data-req="opcional">ORCID</a></span>
+        </p>
+
+        <p id="myLicense" class="meta-line" data-req="opcional">Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)</p>
+
+        <p class="meta-line">
+          <span class="my-box">(<span id="myYear" data-req="opcional">2026</span>) </span>
+          <span class="my-box">[<span id="myDate" data-req="opcional">2026-12-05</span>] </span>
+          <span class="my-box">· <span id="myCity" data-req="opcional">Cambridge</span> </span>
+          <span class="my-box">· <span id="myCountry" data-req="opcional">United Kingdom</span></span>
+        </p>
+
+        <p class="meta-line">
+          <span class="my-box">DOI: <a id="myDoi" href="https://doi.org/10.5555/mech.2026.0142" data-req="opcional">10.5555/mech.2026.0142</a></span>
+        </p>
+
+        <div class="abstract-box">
+          <p id="myAbstract" data-req="opcional"><strong>Abstract:</strong> This paper examines the transition from Newtonian vector mechanics to the analytical frameworks of Lagrange and Hamilton. By introducing generalized coordinates and Hamilton's principle of stationary action, we derive the Euler-Lagrange equations for holonomic systems and explore Noether's theorem linking continuous symmetries to conserved dynamical quantities.</p>
+          <p id="myKeywords" data-req="opcional"><strong>Keywords:</strong> Classical Mechanics, Dynamics, Euler-Lagrange Equations, Hamiltonian Formalism, Phase Space</p>
+        </div>
+
+        <div id="myNotes" class="notes-box" data-req="opcional">Preprint version prepared for graduate coursework in Analytical Mechanics and Dynamical Systems.</div>
+
+        <!-- Web Reader Controls (Ignored by MOVE/ export converters) -->
+        <div class="toolbar">
+          <button type="button" onclick="document.body.classList.toggle('dark')">Dark / Light</button>
+        </div>
+      </header>
+
+      <!-- ================================================================ -->
+      <!-- ZONE B: MAIN BODY (Authored in KODE/index.html or via LITE/)     -->
+      <!-- ================================================================ -->
+      <section id="sec-intro">
+        <h2>Introduction</h2>
+        <p>In classical mechanics, the dynamical evolution of a system of particles is governed by Newton's second law, $\mathbf{F}_i = m_i \, \vec{a}_i$. When constraints restrict motion to lower-dimensional manifolds, scalar energy methods provide a coordinate-independent formulation via the Lagrangian $L = T - V$.</p>
+        <p class="math-block">$$ \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0 $$</p>
+      </section>
+
+    </article>
+  </main>
+
+</body>
+</html>
