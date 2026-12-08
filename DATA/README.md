@@ -2,16 +2,12 @@
 
 This folder defines the official conventions and CLI tool (`html1data.py`) used to extract and inject document metadata and cover elements (**Zone A**) from template models (`index_model.html`) into your active workspace (`KODE/index.html`).
 
----
-
 ## Document Architecture (Zone A vs. Zone B)
 
 Every document in **myHTML Suite** is divided into two distinct zones:
 
 * **Zone A (Metadata & Cover):** Managed entirely by **`DATA/html1data.py`**. It spans from `<html>` and `<head>` down to the end of the visible cover inside `<body>` (whose strict boundary is `id="myNotes"`).
 * **Zone B (Main Body):** Authored freely inside `KODE/index.html` (or compiled via `LITE/`). It begins immediately after `myNotes` (typically with the *Introduction* section).
-
----
 
 ## Quick Usage (`html1data.py`)
 
@@ -29,8 +25,6 @@ Every document in **myHTML Suite** is divided into two distinct zones:
    ```bash
    python html1data.py -i
    ```
-
----
 
 ## Part 1: Top Metadata (`<html>` and `<head>`)
 
@@ -51,8 +45,6 @@ The first digit controls **Index** (`1` = yes, `0` = no) and the second digit co
 * **`10`** → `index, nofollow`
 * **`01`** → `noindex, follow`
 * **`11`** → `index, follow` *(recommended default)*
-
----
 
 ## Part 2: Visible Cover (Inside `<body>` up to `myNotes`)
 
@@ -76,8 +68,6 @@ The first digit controls **Index** (`1` = yes, `0` = no) and the second digit co
 | `<p id="myKeywords">` | `myKeywords` | Visible keywords list. | Placed immediately below the abstract on the PDF cover. |
 | `<div id="myNotes">` | `myNotes` | Editorial notes, version info, or cover remarks. **Marks the end of Zone A.** | Maps to the cover notes block. Everything after belongs to **Zone B**. |
 | `<span id="myOther">` *(also `myOther_1`, `myOther_2`)* | `myOther` | Official wildcard for special fields or alternative IDs required by a specific journal (requires `data-nota`). | Handled according to the specific template design. |
-
----
 
 ## Template Designer Rules & Technical Notes
 
