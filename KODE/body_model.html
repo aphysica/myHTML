@@ -1,0 +1,119 @@
+<!-- ====================================================================== -->
+<!-- ZONE B: MAIN BODY MODEL (KODE/body_model.html)                         -->
+<!-- Copy or rename to 'body.html' in KODE/ and run: python html1kode.py    -->
+<!-- ====================================================================== -->
+
+<section id="sec-intro">
+  <h2>1. Introduction</h2>
+  <p>In analytical mechanics, the dynamical evolution of a conservative system with $n$ degrees of freedom is governed by scalar energy functions rather than constraint forces <a href="#ref-01">[R01]</a>. Using generalized coordinates $q_j(t)$, the Euler–Lagrange equations take the invariant form shown in <a href="#eq-01">Eq. (1)</a><a href="#note-01"><sup>[N01]</sup></a>:</p>
+
+  <div class="eq-row" id="eq-01">
+    <div class="eq-body">
+      $$ \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0, \qquad j = 1, \dots, n $$
+    </div>
+    <span class="eq-num">(1)</span>
+  </div>
+
+  <blockquote>
+    "The principle of least action remains valid under arbitrary smooth coordinate transformations on the configuration manifold."
+  </blockquote>
+</section>
+
+<section id="sec-theory">
+  <h2>2. Symmetries and Conservation Laws</h2>
+  <h3>2.1 Noether's Theorem</h3>
+  <p>Continuous differentiable symmetries of the action functional $S = \int L\,dt$ correspond directly to conserved dynamical quantities.</p>
+
+  <div class="box-theorem" data-title="Theorem 1 (Noether's First Theorem)">
+    If the Lagrangian $L(q, \dot{q}, t)$ is invariant under a one-parameter family of continuous transformations $q_j \mapsto q_j + \varepsilon\,\delta q_j$, then the quantity
+    $$ I = \sum_{j=1}^{n} \frac{\partial L}{\partial \dot{q}_j}\,\delta q_j $$
+    is strictly conserved along every physical trajectory ($dI/dt = 0$).
+  </div>
+</section>
+
+<section id="sec-data">
+  <h2>3. Geometric Representation and Quantitative Summary</h2>
+  <p>For a one-dimensional harmonic oscillator ($L = \frac{1}{2}m\dot{q}^2 - \frac{1}{2}kq^2$), trajectories form closed ellipses in phase space, as illustrated in <a href="#fig-01">Figure 1</a> and summarized in <a href="#tab-01">Table 1</a>.</p>
+
+  <figure id="fig-01">
+    <svg width="360" height="170" viewBox="0 0 360 170" role="img" aria-label="Phase space trajectory">
+      <line x1="30" y1="85" x2="330" y2="85" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+      <line x1="180" y1="15" x2="180" y2="155" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+      <ellipse cx="180" cy="85" rx="115" ry="52" fill="none" stroke="#0b57d0" stroke-width="2.2"/>
+      <circle cx="295" cy="85" r="4" fill="#0b57d0"/>
+      <text x="318" y="78" fill="currentColor" font-size="13">q</text>
+      <text x="188" y="26" fill="currentColor" font-size="13">p</text>
+    </svg>
+    <figcaption><strong>Figure 1:</strong> Constant-energy contour $H(q, p) = E$ in canonical phase space $(q, p)$.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table id="tab-01">
+      <thead>
+        <tr>
+          <th>Formalism</th>
+          <th>State Variables</th>
+          <th>Order of ODEs</th>
+          <th>Core Generating Function</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Newtonian</td>
+          <td>$\mathbf{r}_i(t)$</td>
+          <td>$3N$ second-order</td>
+          <td>Force field $\mathbf{F}_i$</td>
+        </tr>
+        <tr>
+          <td>Lagrangian</td>
+          <td>$(q_j, \dot{q}_j)$</td>
+          <td>$n$ second-order</td>
+          <td>Lagrangian $L = T - V$</td>
+        </tr>
+        <tr>
+          <td>Hamiltonian</td>
+          <td>$(q_j, p_j)$</td>
+          <td>$2n$ first-order</td>
+          <td>Hamiltonian $H = \sum p_j\dot{q}_j - L$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-code">
+  <h2>4. Numerical Verification</h2>
+  <p>Symplectic integrators preserve phase-space volume over long integration times. A minimal Velocity-Verlet step in Python is shown below:</p>
+
+  <pre><code class="language-python">def verlet_step(q, v, acc_fn, dt):
+    a0 = acc_fn(q)
+    q_next = q + v * dt + 0.5 * a0 * (dt ** 2)
+    a1 = acc_fn(q_next)
+    v_next = v + 0.5 * (a0 + a1) * dt
+    return q_next, v_next</code></pre>
+
+  <!-- Interactive web-only block (ignored by MOVE/ PDF converters) -->
+  <div class="web-only">
+    <details>
+      <summary><strong>Interactive Note (Web Reader):</strong> Click to inspect energy drift tolerance</summary>
+      <p>With a time step of $\Delta t = 10^{-3}\,\text{s}$, relative energy error remains bounded below $10^{-8}$ over $10^5$ periods.</p>
+    </details>
+  </div>
+</section>
+
+<hr>
+
+<section id="sec-notes">
+  <h2 class="nop">Notes</h2>
+  <ol class="notes-list">
+    <li id="note-01">Valid for holonomic, scleronomic, or rheonomic constraints when virtual work vanishes. <a href="#sec-intro">↩</a></li>
+  </ol>
+</section>
+
+<section id="sec-biblio">
+  <h2 class="nop">References</h2>
+  <ol class="biblio-list">
+    <li id="ref-01">Goldstein, H., Poole, C., &amp; Safko, J. (2002). <em>Classical Mechanics</em> (3rd ed.). Addison-Wesley.</li>
+    <li id="ref-02">Arnold, V. I. (1989). <em>Mathematical Methods of Classical Mechanics</em> (2nd ed.). Springer.</li>
+  </ol>
+</section>

@@ -1,6 +1,15 @@
-# User workspace and backup folder
-KODE/
+# myHTML Suite — Personal data, active article drafts & backups
+DATA/myData.txt
+DATA/data.txt
+KODE/body.html
+KODE/body.lite
+KODE/index.html
+MOVE/_fig_*.svg
 SAVE/
+*.bak
+*.tex
+*.typ
+*.pdf
 
 # Python virtual environments
 venv/

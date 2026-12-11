@@ -1,0 +1,52 @@
+== 1. Introduction {#sec-intro}
+
+In analytical mechanics, the dynamical evolution of a conservative system with $n$ degrees of freedom is governed by scalar energy functions rather than constraint forces [@ref-01]. Using generalized coordinates $q_j(t)$, the Euler–Lagrange equations take the invariant form shown in Eq. @eq-01[^note-01]:
+
+$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_j}\right) - \frac{\partial L}{\partial q_j} = 0, \qquad j = 1, \dots, n$$ {#eq-01}
+
+> "The principle of least action remains valid under arbitrary smooth coordinate transformations on the configuration manifold."
+
+== 2. Symmetries and Conservation Laws {#sec-theory}
+
+=== 2.1 Noether's Theorem {#sec-noether}
+
+Continuous differentiable symmetries of the action functional $S = \int L\,dt$ correspond directly to conserved dynamical quantities.
+
+::: Theorem 1 (Noether's First Theorem)
+If the Lagrangian $L(q, \dot{q}, t)$ is invariant under a one-parameter family of continuous transformations $q_j \mapsto q_j + \varepsilon\,\delta q_j$, then the quantity $I = \sum_{j=1}^{n} \frac{\partial L}{\partial \dot{q}_j}\,\delta q_j$ is strictly conserved along every physical trajectory ($dI/dt = 0$).
+:::
+
+== 3. Quantitative Summary {#sec-data}
+
+For a one-dimensional harmonic oscillator ($L = \frac{1}{2}m\dot{q}^2 - \frac{1}{2}kq^2$), trajectories form closed ellipses in phase space, as summarized in @tab-01:
+
+{#tab-01}
+| Formalism | State Variables | Order of ODEs | Core Generating Function |
+| --- | --- | --- | --- |
+| Newtonian | $\mathbf{r}_i(t)$ | $3N$ second-order | Force field $\mathbf{F}_i$ |
+| Lagrangian | $(q_j, \dot{q}_j)$ | $n$ second-order | Lagrangian $L = T - V$ |
+| Hamiltonian | $(q_j, p_j)$ | $2n$ first-order | Hamiltonian $H = \sum p_j\dot{q}_j - L$ |
+
+== 4. Numerical Verification {#sec-code}
+
+Symplectic integrators preserve phase-space volume over long integration times. A minimal Velocity-Verlet step in Python is shown below:
+
+```python
+def verlet_step(q, v, acc_fn, dt):
+    a0 = acc_fn(q)
+    q_next = q + v * dt + 0.5 * a0 * (dt ** 2)
+    a1 = acc_fn(q_next)
+    v_next = v + 0.5 * (a0 + a1) * dt
+    return q_next, v_next
+```
+
+<div class="web-only">
+  <details>
+    <summary><strong>Interactive Note (Web Reader):</strong> Click to inspect energy drift tolerance</summary>
+    <p>With a time step of $\Delta t = 10^{-3}\,\text{s}$, relative energy error remains bounded below $10^{-8}$ over $10^5$ periods.</p>
+  </details>
+</div>
+
+[^note-01]: Valid for holonomic, scleronomic, or rheonomic constraints when virtual work vanishes. [↩](#sec-intro)
+[@ref-01]: Goldstein, H., Poole, C., & Safko, J. (2002). *Classical Mechanics* (3rd ed.). Addison-Wesley.
+

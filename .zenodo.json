@@ -3,25 +3,21 @@
   "upload_type": "software",
   "creators": [
     {
-      "name": "Alejandro A. Torassa",
+      "name": "Torassa, Alejandro A.",
       "orcid": "0000-0002-1389-247X"
     }
   ],
   "description": "<p>An HTML-first workflow and toolkit for scientific writing: author natively in clean HTML5 + MathJax, and export seamlessly to LaTeX, Typst, and PDF.</p>",
   "access_right": "open",
   "license": "MIT",
-  "languages": [
-    {
-      "id": "eng"
-    }
-  ],
-  "subjects": [
-    {"subject": "html5"},
-    {"subject": "latex"},
-    {"subject": "typst"},
-    {"subject": "python"},
-    {"subject": "mathjax"},
-    {"subject": "scientific-writing"},
-    {"subject": "academic-publishing"}
+  "language": "eng",
+  "keywords": [
+    "html5",
+    "latex",
+    "typst",
+    "python",
+    "mathjax",
+    "scientific-writing",
+    "academic-publishing"
   ]
 }

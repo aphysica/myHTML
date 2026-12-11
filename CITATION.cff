@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this software using the metadata below."
+title: "myHTML Suite"
+type: software
+version: 1.0.0
+date-released: 2026-12-11
+abstract: "An HTML-first workflow and toolkit for scientific writing: author natively in clean HTML5 + MathJax, and export seamlessly to LaTeX, Typst, and PDF."
+authors:
+  - family-names: "Torassa"
+    given-names: "Alejandro A."
+    orcid: "https://orcid.org/0000-0002-1389-247X"
+repository-code: "https://github.com/aphysica/myHTML"
+doi: "10.5281/zenodo.24964556"
+license: MIT
+keywords:
+  - html5
+  - latex
+  - typst
+  - python
+  - mathjax
+  - scientific-writing
+  - academic-publishing
+

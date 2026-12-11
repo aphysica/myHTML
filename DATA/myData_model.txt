@@ -1,0 +1,61 @@
+# ==============================================================================
+# MY PERSONAL DATA & AUTO-FILL SETTINGS — TEMPLATE (myData_model.txt)
+# Copy or rename this file to 'myData.txt' in DATA/ and fill in your profile.
+# Used by DATA/html1data.py for auto-filling (-e) and '!' / '!2' shortcuts.
+# ==============================================================================
+
+# --- 1. AUTO-FILL RULES (Used when running: python html1data.py -e) ---
+# mode = 0 : Do not auto-fill any field (clean template, except 'include_0')
+# mode = 1 : Auto-fill only REQUIRED fields defined in myData.txt (except 'exclude_1')
+# mode = 2 : Auto-fill ALL fields (REQUIRED + OPTIONAL) defined in myData.txt (except 'exclude_2')
+mode = 2
+
+# Exceptions (comma-separated list of my... IDs):
+include_0 =
+exclude_1 =
+exclude_2 = myTitle, myTitleHead, mySubtitle, myAbstract, myKeywords, myKeywordsHead, myDescriptionHead, myCanonical, myAlt_es, myAlt_en, myAltDefault, myDoi, myDate, myNotes
+
+# ==============================================================================
+# --- 2. DEFAULT PERSONAL PROFILE (Used for auto-fill & '!' shortcut) ---
+# ==============================================================================
+
+# Top Metadata (<head>)
+myLang = en
+myRobotsHead = 11
+myAuthorHead = Dr. Arthur Pendelton
+
+# Visible Cover (<body>)
+myAuthor = Dr. Arthur Pendelton
+myAffiliation = Department of Theoretical Physics, Institute for Classical Dynamics
+myWebsite = https://example.org
+myEmail = a.pendelton@example.org
+myContact = https://example.org
+myOrcid = https://orcid.org/0000-0002-1825-009Z
+myLicense = Creative Commons Attribution 4.0 International (CC BY 4.0)
+myCountry = United Kingdom
+myCity = Cambridge
+
+# Article-specific fields (usually left blank here or listed in exclude_2)
+myTitleHead =
+myDescriptionHead =
+myKeywordsHead =
+myCanonical =
+myAltDefault =
+myAlt_es =
+myAlt_en =
+myTitle =
+mySubtitle =
+myDate =
+myDoi =
+myAbstract =
+myKeywords =
+myNotes =
+
+# ==============================================================================
+# --- 3. SECONDARY / ALTERNATIVE PROFILES (Used with '!2', '!3', etc.) ---
+# Example: Set 'myLang = !2' or 'myLicense = !2' inside data.txt
+# ==============================================================================
+myLang_2 = es
+myCountry_2 = Argentina
+myCity_2 = Buenos Aires
+myLicense_2 = Licencia Creative Commons Atribución 4.0 Internacional
